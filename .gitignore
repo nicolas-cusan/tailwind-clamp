@@ -15,6 +15,7 @@ node_modules
 dist
 dist-ssr
 *.local
+.worktrees
 
 # Editor directories and files
 .vscode/*
