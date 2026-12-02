@@ -6,11 +6,11 @@ export default defineConfig({
   root: 'playground',
   build: {
     lib: {
-      entry: path.resolve(__dirname, 'lib/index.js'),
+      entry: path.resolve(import.meta.dirname, 'lib/index.js'),
       name: 'tailwind-clamp-merge',
       fileName: 'index',
     },
-    outDir: path.resolve(__dirname, 'dist'),
+    outDir: path.resolve(import.meta.dirname, 'dist'),
     sourcemap: true,
     emptyOutDir: true,
     rollupOptions: {
@@ -19,6 +19,6 @@ export default defineConfig({
   },
   plugins: [tailwindcss()],
   test: {
-    root: path.resolve(__dirname),
+    root: path.resolve(import.meta.dirname),
   },
 });

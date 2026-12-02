@@ -1,9 +1,12 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist/wght-italic.css';
+@import '@fontsource-variable/geist-mono';
 @plugin '../../../tailwind-clamp/lib/index.js';
 
 @theme {
-  --font-sans: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Geist Variable', sans-serif;
+  --font-mono: 'Geist Mono Variable', monospace;
 
   --text-base--line-height: calc(1.65 / 1);
   --default-transition-duration: 400ms;
@@ -32,7 +35,7 @@
     h4,
     h5,
     h6 {
-      @apply font-bold tracking-tight clamp-[mb,4,6] clamp-[mt,10,16] first:mt-0 clamp-[scroll-mt,3,6];
+      @apply font-semibold tracking-tight clamp-[mb,4,6] clamp-[mt,10,16] first:mt-0 clamp-[scroll-mt,3,6];
     }
 
     h1 {

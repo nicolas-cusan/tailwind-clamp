@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import { unified } from '@astrojs/markdown-remark';
 import { visit } from 'unist-util-visit';
 
 import tailwindcss from '@tailwindcss/vite';
@@ -23,13 +24,20 @@ function rehypeScrollableTables() {
 }
 
 export default defineConfig({
+  // Astro 7 defaults to the satteri processor, which does not run rehype
+  // plugins. Use unified to keep the rehype pipeline (MDX inherits it).
+  markdown: {
+    processor: unified({ rehypePlugins: [rehypeScrollableTables] }),
+  },
   integrations: [
     mdx({
       syntaxHighlight: 'shiki',
       shikiConfig: { theme: 'github-light' },
-      rehypePlugins: [rehypeScrollableTables],
     }),
   ],
+  // Astro 7 defaults to 'jsx', which drops the space where a line break
+  // separates text from an inline element. `true` keeps the HTML behavior.
+  compressHTML: true,
   output: 'static',
   site: 'https://nicolas-cusan.github.io/tailwind-clamp',
   base: '/tailwind-clamp',

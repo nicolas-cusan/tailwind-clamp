@@ -1,2 +1,8 @@
 packages:
   - 'packages/*'
+
+# pnpm 11+ fails the install on dependency build scripts that are not decided
+# explicitly. esbuild's postinstall is optional (nothing here needs it), so it
+# stays denied, which matches how pnpm 10 behaved.
+allowBuilds:
+  esbuild: false

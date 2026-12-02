@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   build: {
     lib: {
-      entry: path.resolve(__dirname, 'lib/index.js'),
+      entry: path.resolve(import.meta.dirname, 'lib/index.js'),
       name: 'tailwind-clamp',
       fileName: 'index',
     },

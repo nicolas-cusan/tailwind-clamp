@@ -1,7 +1,7 @@
 {
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.24.0",
+  "packageManager": "pnpm@11.29.0",
   "scripts": {
     "dev": "pnpm --filter tailwind-clamp dev",
     "build": "pnpm --filter tailwind-clamp build",
@@ -15,8 +15,8 @@
     "release": "./scripts/release.sh"
   },
   "devDependencies": {
-    "np": "^11.1.0",
-    "prettier": "^3.8.3",
-    "prettier-plugin-astro": "^0.14.1"
+    "np": "^12.1.1",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2"
   }
 }
