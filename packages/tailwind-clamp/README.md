@@ -85,7 +85,7 @@ clamp-[<property>,<start>,<end>,[minSize,maxSize]]
 
 ### Using a custom `maxSize` with the default `minSize`
 
-If you only want to override `maxSize` while keeping the default `minSize`, you can leave the fourth argument empty:
+If you only want to override `maxSize` while keeping the default `minSize`, you can leave the `minSize` argument (the one right after `end`) empty:
 
 ```html
 <div class="clamp-[p,2,4,,md]">
@@ -152,7 +152,7 @@ Theme clamp variables can be referenced by other theme variables. This lets you 
 @theme {
   --clamp-blockspace: 2rem, 6rem;
   --clamp-display: 2rem, 4rem;
-  --font-size-display: var(--clamp-display);
+  --text-display: var(--clamp-display);
   --spacing-section: var(--clamp-blockspace);
 }
 ```
